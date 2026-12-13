@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "package": "com.mistral.training.fresh.preview21",
+  "certificate": "2c717e0a9d6f0d9e4833eada43d1f68e53f3004ebeecf2529a824e2845aa76bb",
+  "version": "1.1.3",
+  "versionCode": 64,
+  "apk": "Mistral-Training-1.1.3.apk",
+  "size": 3555591,
+  "notes": "Тестовое обновление для проверки установки из приложения. Функции и дизайн не изменились.",
+  "sha256": "618c50d5cb6dc16e88f1923509b1403c2478d865bfb16e88fe855e2f0b644e6e"
+}

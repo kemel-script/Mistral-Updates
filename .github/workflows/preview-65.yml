@@ -1,0 +1,24 @@
+name: Stage signed preview 65
+on:
+  push:
+    branches: [preview-1.1.4-65]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'kemel-script/Mistral-Updates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and stage files on the test channel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo '237b6f34fa98aa587d1c1e2b15a03795601d874adb75ca435f5643b4ba5a6c07  Mistral-Training-1.1.4.apk' | sha256sum -c -
+          echo 'e61a0c8e4f15c86ca1eb1c2251c5fc426227259f72de8898fc2db55bff17f252  update-65.json' | sha256sum -c -
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/preview" | jq -e '.id==480389940 and .prerelease and (.draft|not) and any(.assets[]; .name=="update.json" and .id==874574061)'
+          gh release upload preview Mistral-Training-1.1.4.apk update-65.json --repo "$GITHUB_REPOSITORY"
